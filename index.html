@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo Application</title>
-    <link rel="stylesheet" href="./css/style.css">
-
+       <link rel="stylesheet" href="./css/style.css">
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -16,35 +15,56 @@
 <body>
 
     <!-- ================= HEADER ================= -->
-    <header class="bg-[#1a284f] text-center py-5">
-        <h1 class="text-white text-2xl font-bold">
+    <header class="bg-[#1a284f] text-center py-5 lg:py-7">
+        <h1 class="text-white text-2xl font-bold lg:text-4xl">
             <i class="fa-solid fa-clipboard-list"></i> My Daily Tasks
         </h1>
     </header>
+
 
     <!-- ================= MAIN CONTENT ================= -->
     <main>
 
         <!-- ================= TASK FORM ================= -->
         <section>
-            <form class="grid grid-cols-1 gap-2 pt-4">
+            <form class="grid grid-cols-1 gap-2 md:grid-cols-1 lg:grid-cols-4 pt-4">
 
                 <!-- Task Title -->
                 <div class="flex flex-col gap-2 mx-7 my-2">
-                    <label for="task-title" class="text-[#1a284f] text-xl font-bold">Task Title</label>
-                    <input id="task-title" class="text-[#1a284f] text-lg border-solid border-1 border-gray-400 rounded-lg px-5 py-3" type="text" placeholder="Task Title...">
+                    <label for="task-title" class="text-[#1a284f] text-xl
+                     font-bold lg:text-2xl">
+                        Task Title
+                    </label>
+
+                    <input id="task-title" class="text-[#1a284f] text-lg border-solid border-1
+                     border-gray-400 rounded-lg px-5 py-3 lg:text-xl"  type="text"
+                      placeholder="Task Title...">
                 </div>
+
 
                 <!-- Due Date -->
                 <div class="flex flex-col gap-2 mx-7 my-2">
-                    <label for="due-date" class="text-[#1a284f] text-xl font-bold">Due date</label>
-                    <input id="due-date" class="text-[#1a284f] text-lg border-solid border-1 border-gray-400 rounded-lg px-5 py-3" type="date">
+                    <label for="due-date" class="text-[#1a284f] text-xl font-bold lg:text-2xl">
+                        Due date
+                    </label>
+
+                    <input id="due-date" class="text-[#1a284f] text-lg border-solid border-1 border-gray-400
+                     rounded-lg px-5 py-3 lg:text-xl"
+                        type="date">
                 </div>
+
 
                 <!-- Priority Selection -->
                 <div class="flex flex-col gap-2 mx-7 my-2">
-                    <label for="priority" class="text-[#1a284f] text-xl font-bold">Priority</label>
-                    <select id="priority" class="text-[#1a284f] text-lg border-solid border-1 border-gray-400 rounded-lg px-5 py-3 [&_option]:text-sm">
+                    <label for="priority" class="text-[#1a284f] text-xl font-bold lg:text-2xl">
+                        Priority
+                    </label>
+
+                    <select class="text-[#1a284f] text-lg border-solid border-1 border-gray-400 
+                    rounded-lg px-5 py-3 lg:text-xl
+                        [&_option]:text-sm"
+                        id="priority">
+
                         <option value="">Priority</option>
                         <option value="Low">Low</option>
                         <option value="Medium">Medium</option>
@@ -52,9 +72,12 @@
                     </select>
                 </div>
 
+
                 <!-- Add Task Button -->
                 <div class="flex items-end mx-7 my-2">
-                    <button class="w-full bg-[#1a284f] text-lg text-white rounded-lg px-5 py-3 cursor-pointer" type="submit">
+                    <button class="w-full bg-[#1a284f] text-lg text-white rounded-lg px-5 py-3 
+                    cursor-pointer lg:text-xl"
+                        type="submit">
                         <i class="fa-solid fa-plus"></i> Add Task
                     </button>
                 </div>
@@ -62,15 +85,32 @@
             </form>
         </section>
 
+
         <!-- ================= TASK FILTERS ================= -->
         <nav class="flex flex-wrap gap-1 mx-5 my-3" aria-label="Task filters">
-            <button class="bg-[#1a284f] text-white rounded-4xl px-7 py-2">All</button>
-            <button class="border-solid border-1 text-base border-[#1a284f] text-[#1a284f] rounded-4xl px-7 py-2">Active</button>
-            <button class="border-solid border-1 text-base border-[#1a284f] text-[#1a284f] rounded-4xl px-7 py-2">Completed</button>
+
+            <!-- All Tasks -->
+            <button class="bg-[#1a284f] text-white rounded-4xl px-7 py-2 lg:text-xl">
+                All
+            </button>
+
+            <!-- Active Tasks -->
+            <button class="border-solid border-1 text-base border-[#1a284f] text-[#1a284f] 
+            rounded-4xl px-7 py-2 lg:text-xl">
+                Active
+            </button>
+
+            <!-- Completed Tasks -->
+            <button class="border-solid border-1 text-base border-[#1a284f] text-[#1a284f] 
+            rounded-4xl px-7 py-2 lg:text-xl">
+                Completed
+            </button>
         </nav>
+
 
         <!-- ================= TASK LIST ================= -->
         <section class="my-6 mx-3 px-4 py-6 border-1 border-solid border-gray-400 rounded-lg">
+
             <ul class="[&>li>article]:flex
                 [&>li>article]:flex-wrap
                 [&>li>article]:gap-2
@@ -96,49 +136,85 @@
                 [&>li>article>button]:px-2
                 [&>li>article>button]:py-1
                 [&>li>article>button]:rounded-lg
+
+                lg:[&>li>article>label>input]:w-5
+                lg:[&>li>article>label>input]:h-5
+
+                lg:[&>li>article>span]:text-xl
+				lg:[&>li>article>time]:text-xl
+                lg:[&>li>article>button]:text-xl
+                lg:[&>li>article>button]:py-2
+                lg:[&>li>article>button]:px-3
+
+                lg:[&>li>article>button]:flex
+                lg:[&>li>article>button]:gap-2
+                lg:[&>li>article>button]:items-center
+
+                lg:[&>li>article]:grid
+                lg:[&>li>article]:grid-cols-[minmax(0,2fr)_auto_auto_auto_auto]
+                lg:[&>li>article]:gap-4
+                lg:[&>li>article]:border-b-gray-400
+                lg:[&>li>article]:border-b-1
+                lg:[&>li>article]:pb-4
+                lg:[&>li>article]:pt-4
+                lg:[&>li>article]:items-center
+
+                md:[&>li>article>label>span]:text-2xl
+                lg:[&>li>article>label>span]:basis-auto
+                lg:[&>li>article>label>span]:text-3xl
             ">
+
 
                 <!-- Task 1 -->
                 <li>
-                    <article class="task">
+                    <article>
                         <label class="flex items-center gap-2 basis-full">
                             <input type="checkbox">
                             <span>Complete Web Development Course</span>
                         </label>
                         <span class="text-red-600 bg-red-200">High</span>
+
                         <time datetime="2026-12-28">
                             <i class="fa-regular fa-calendar"></i> Dec 28, 2026</time>
+
                         <button aria-label="Edit task" class="bg-[#1a284f]">
                             <i class="fa-solid fa-pen"></i>
-                            <span class="hidden">Edit</span>
+                            <span class="hidden lg:block">Edit</span>
                         </button>
+
                         <button aria-label="Delete task" class="bg-red-600">
                             <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden">Delete</span>
+                            <span class="hidden lg:block">Delete</span>
                         </button>
                     </article>
                 </li>
+
 
                 <!-- Task 2 -->
                 <li>
                     <article class="task">
                         <label class="flex items-center gap-2 basis-full">
-                            <input type="checkbox" checked>
+                            <input type="checkbox" checked >
                             <span><s class="text-gray-500">Read book</s></span>
                         </label>
+
                         <span class="text-green-800 bg-green-200">Low</span>
+
                         <time datetime="2026-12-25">
-                            <i class="fa-regular fa-calendar"></i> Dec 25, 2026</time>
+                            <i class="fa-regular fa-calendar"></i> Dec 25, 2026 </time>
+                            
                         <button aria-label="Edit task" class="bg-[#1a284f]">
                             <i class="fa-solid fa-pen"></i>
-                            <span class="hidden">Edit</span>
+                            <span class="hidden lg:block">Edit</span>
                         </button>
+
                         <button aria-label="Delete task" class="bg-red-600">
                             <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden">Delete</span>
+                            <span class="hidden lg:block">Delete</span>
                         </button>
                     </article>
                 </li>
+
 
                 <!-- Task 3 -->
                 <li>
@@ -147,19 +223,24 @@
                             <input type="checkbox">
                             <span>Learn React</span>
                         </label>
+
                         <span class="text-amber-900 bg-amber-200 !px-3">Medium</span>
+
                         <time datetime="2027-01-02">
                             <i class="fa-regular fa-calendar"></i> Jan 02, 2027</time>
+
                         <button aria-label="Edit task" class="bg-[#1a284f]">
                             <i class="fa-solid fa-pen"></i>
-                            <span class="hidden">Edit</span>
+                            <span class="hidden lg:block">Edit</span>
                         </button>
+
                         <button aria-label="Delete task" class="bg-red-600">
                             <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden">Delete</span>
+                            <span class="hidden lg:block">Delete</span>
                         </button>
                     </article>
                 </li>
+
 
                 <!-- Task 4 -->
                 <li>
@@ -168,19 +249,24 @@
                             <input type="checkbox">
                             <span>Exercise Daily</span>
                         </label>
+
                         <span class="text-green-800 bg-green-200">Low</span>
+
                         <time datetime="2027-01-08">
                             <i class="fa-regular fa-calendar"></i> Jan 08, 2027</time>
+
                         <button aria-label="Edit task" class="bg-[#1a284f]">
                             <i class="fa-solid fa-pen"></i>
-                            <span class="hidden">Edit</span>
+                            <span class="hidden lg:block">Edit</span>
                         </button>
+
                         <button aria-label="Delete task" class="bg-red-600">
                             <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden">Delete</span>
+                            <span class="hidden lg:block">Delete</span>
                         </button>
                     </article>
                 </li>
+
 
                 <!-- Task 5 -->
                 <li>
@@ -189,16 +275,20 @@
                             <input type="checkbox">
                             <span>Finish Project</span>
                         </label>
+
                         <span class="text-red-600 bg-red-200">High</span>
+
                         <time datetime="2027-01-10">
                             <i class="fa-regular fa-calendar"></i> Jan 10, 2027</time>
+
                         <button aria-label="Edit task" class="bg-[#1a284f]">
                             <i class="fa-solid fa-pen"></i>
-                            <span class="hidden">Edit</span>
+                            <span class="hidden lg:block">Edit</span>
                         </button>
+
                         <button aria-label="Delete task" class="bg-red-600">
                             <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden">Delete</span>
+                            <span class="hidden lg:block">Delete</span>
                         </button>
                     </article>
                 </li>
@@ -208,8 +298,9 @@
 
     </main>
 
+
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-[#1a284f] text-white text-lg px-6 py-3">
+    <footer class="bg-[#1a284f] text-white text-lg px-6 py-3 lg:text-2xl lg:py-4">
         <p>&copy; 2026. All rights reserved.</p>
     </footer>
 

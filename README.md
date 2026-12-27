@@ -13,3 +13,8 @@ This is a static version, so the buttons and form do not work yet. 🚧
 - 🔤 Poppins font
 - 🚦 Priority colors: 🟢 Low, 🟡 Medium, 🔴 High
 - ✔️ Line-through style for completed tasks
+
+## 📱 Responsive Design
+- 📲 Form fields stack vertically on small screens
+- 💻 Layout adjusts for mobile, tablet and desktop
+- 📐 Uses Tailwind breakpoints (md and lg)
